@@ -1,53 +1,58 @@
-<p align="center"><img src="https://laravel.com/assets/img/components/logo-laravel.svg"></p>
+# Blog1 (News & Comments API)
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+An early **Laravel 5.5** learning project built around news items and comments, experimenting with custom middleware, manual authentication, a separate admin guard, and a token-authenticated API.
 
-## About Laravel
+## What's included
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel attempts to take the pain out of development by easing common tasks used in the majority of web projects, such as:
+- **News endpoints** — list news, insert a news item, and delete by numeric ID, all behind a custom `news` middleware.
+- **Manual user login** — hand-written login form handling (`/manual/login`) alongside Laravel's built-in auth scaffolding.
+- **Separate admin guard** — `webAdmin` guard with its own login/logout routes and a protected admin area (`admin/path`).
+- **API** — token-authenticated (`auth:api`) endpoints to list all news, fetch a news item with its comments, and add a comment, plus an API login endpoint.
+- **Queue tables** — jobs and failed-jobs migrations included.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech stack
 
-Laravel is accessible, yet powerful, providing tools needed for large, robust applications. A superb combination of simplicity, elegance, and innovation give you tools you need to build any application with which you are tasked.
+| Layer | Technology |
+|---|---|
+| Backend | PHP 7.0+, Laravel 5.5 |
+| Frontend | Blade, Bootstrap 3 (Sass), Vue 2, Laravel Mix 1 |
+| Database | MySQL (via Eloquent migrations) |
 
-## Learning Laravel
+## Data model
 
-Laravel has the most extensive and thorough documentation and video tutorial library of any modern web application framework. The [Laravel documentation](https://laravel.com/docs) is thorough, complete, and makes it a breeze to get started learning the framework.
+Users, admins, news, and comments, plus password resets and queue tables.
 
-If you're not in the mood to read, [Laracasts](https://laracasts.com) contains over 900 video tutorials on a range of topics including Laravel, modern PHP, unit testing, JavaScript, and more. Boost the skill level of yourself and your entire team by digging into our comprehensive video library.
+## Getting started
 
-## Laravel Sponsors
+### Requirements
 
-We would like to extend our thanks to the following sponsors for helping fund on-going Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](http://patreon.com/taylorotwell):
+- PHP 7.0 or higher
+- Composer
+- MySQL
+- Node.js and npm
 
-- **[Vehikl](http://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Styde](https://styde.net)**
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
+### Installation
 
-## Contributing
+```bash
+git clone https://github.com/mohamedelfert/blog1.git
+cd blog1
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](http://laravel.com/docs/contributions).
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+Set your database credentials in `.env`, then run:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell at taylor@laravel.com. All security vulnerabilities will be promptly addressed.
+```bash
+php artisan migrate
+npm install
+npm run dev
+php artisan serve
+```
 
-## License
+## Testing
 
-The Laravel framework is open-sourced software licensed under the [MIT license](http://opensource.org/licenses/MIT).
+```bash
+vendor/bin/phpunit
+```
